@@ -1,0 +1,41 @@
+(LOOP)
+    @KBD
+    D=M
+    @BLACK
+    D;JNE
+    @color
+    M=0
+    @DRAW
+    0;JMP
+(BLACK)
+    @color
+    M=-1
+(DRAW)
+    @SCREEN
+    D=A
+    @2208
+    D=D+A
+    @addr
+    M=D
+    @20
+    D=A
+    @rows
+    M=D
+(ROWLOOP)
+    @color
+    D=M
+    @addr
+    A=M
+    M=D
+    A=A+1
+    M=D
+    @32
+    D=A
+    @addr
+    M=D+M
+    @rows
+    MD=M-1
+    @ROWLOOP
+    D;JGT
+    @LOOP
+    0;JMP
